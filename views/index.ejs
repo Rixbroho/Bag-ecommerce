@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body>
+      <div class="h-screen flex justify-center flex-col p-8">
+        <h1>welcome to <span class="text-blue-600">Scatch</span></h1>
+        <div class="forms flex gap-3">
+          <div class="create w-1/2 bg-red-300">
+            <h2>create your account</h2>
+            <form action="" class="flex flex-col">
+              <input
+                type="text"
+                placeholder="Full Name"
+                name="fullName"
+                id="fullName"
+              />
+              <input type="email" placeholder="Email" name="email" id="email" />
+              <input
+                type="password"
+                placeholder="Password"
+                name="password"
+                id="password"
+              />
+              <input type="submit" value="Create My Account" />
+            </form>
+          </div>
+          <div class="login w-1/2 bg-red-300">
+            Login Your Account
+            <form action="" class="flex flex-col">
+              <input type="email" placeholder="Email" name="email" id="email" />
+              <input
+                type="password"
+                placeholder="Password"
+                name="password"
+                id="password"
+              />
+              <input type="submit" value="Login" />
+            </form>
+          </div>
+        </div>
+      </div>
+  </body>
+</html>
