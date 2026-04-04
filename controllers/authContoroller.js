@@ -1,36 +1,43 @@
 const bcrypt = require("bcrypt");
-const jwt=require('jsonwebtoken')
+const jwt = require("jsonwebtoken");
 const userModel = require("../models/userModel");
-const {generateToken}=require("../utils/generateToken");
+const { generateToken } = require("../utils/generateToken");
 
-const registerUser= async (req, res) => {
+const registerUser = async (req, res) => {
   try {
     let { fullName, email, password } = req.body;
 
-    let existingUser=await userModel.findOne({email});
-    if(existingUser){
-        return res.status(409).send("User already exists")
+    let existingUser = await userModel.findOne({ email });
+    if (existingUser) {
+      return res.status(409).send("User already exists");
     }
 
-    bcrypt.genSalt(10, (err, salt) => {
-      bcrypt.hash(password, salt, async (err, hash) => {
-        if (err) return res.send(err.message);
-        else {
-          password = hash;
-          let user = await userModel.create({
-            fullName,
-            email,
-            password,
-          });
-          let token=generateToken(user);
-          res.cookie("user",token);
-          res.send("user created : " + token)
-        }
-      });
+    const salt = await bcrypt.genSalt(10);
+    const hash = await bcrypt.hash(password, salt);
+
+    password = hash;
+    let user = await userModel.create({
+      fullName,
+      email,
+      password,
     });
+    let token = generateToken(user);
+    res.cookie("user", token);
+    res.json({message:"user created : ", token});
   } catch (err) {
     console.log(err.message);
   }
 };
 
-module.exports.registerUser=registerUser;
+const logInUser = async (req, res) => {
+  let { email, password } = req.body;
+  let existingUser = await userModel.findOne({ email });
+  if (!existingUser) return res.status(401).send("Wrong password or email");
+
+  bcrypt.compare(password, existingUser.password,(err,result)=>{
+    res.json({message:"after login result:",result})
+  });
+};
+
+module.exports.registerUser = registerUser;
+module.exports.logInUser=logInUser;
