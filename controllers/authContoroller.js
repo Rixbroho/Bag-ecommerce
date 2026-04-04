@@ -32,12 +32,28 @@ const registerUser = async (req, res) => {
 const logInUser = async (req, res) => {
   let { email, password } = req.body;
   let existingUser = await userModel.findOne({ email });
-  if (!existingUser) return res.status(401).send("Wrong password or email");
+  if (!existingUser){
+    req.flash("Wrong password or email");
+      return res.redirect('/');
+  }
 
   bcrypt.compare(password, existingUser.password,(err,result)=>{
-    res.json({message:"after login result:",result})
+    if(result) {
+      let token=generateToken(existingUser);
+      res.cookie('user',token);
+      res.render("shop");
+    } else{
+      req.flash("Wrong password or email");
+      return res.redirect('/');
+    }
   });
+};
+
+const logOut=(req,res)=>{
+    res.cookie('user',"");
+    res.redirect("/");
 };
 
 module.exports.registerUser = registerUser;
 module.exports.logInUser=logInUser;
+module.exports.logOut=logOut

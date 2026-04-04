@@ -26,4 +26,8 @@ if (process.env.NODE_ENV === "development") {
   });
 }
 
+router.get("/admin",(req,res)=>{
+  res.send("hey it's working")
+})
+
 module.exports = router;

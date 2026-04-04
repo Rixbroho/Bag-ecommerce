@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 
-const {registerUser, logInUser}=require('../controllers/authContoroller')
+const {registerUser, logInUser, logOut}=require('../controllers/authContoroller')
 
 router.get("/", (req, res) => {
   res.send("Hello from usersRouters");
@@ -9,6 +9,8 @@ router.get("/", (req, res) => {
 
 router.post("/register",registerUser);
 
-router.get("/login",logInUser);
+router.post("/login",logInUser);
+
+router.get('/logout',logOut)
 
 module.exports = router;
