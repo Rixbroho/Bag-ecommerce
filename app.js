@@ -8,7 +8,9 @@ const db=require('./config/mongooseConnection')
 const ownersRouter=require('./routes/ownersRouter');
 const usersRouter=require('./routes/usersRouter');
 const productsRouter=require('./routes/productsRouter');
-const loginRouter=require('./routes/index')
+const loginRouter=require('./routes/index');
+
+require('dotenv').config();
 
 app.use(express.json());
 app.use(express.urlencoded({extended:true}));

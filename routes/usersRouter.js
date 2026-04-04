@@ -1,8 +1,12 @@
-const express =require('express');
-const router= express.Router();
+const express = require("express");
+const router = express.Router();
 
-router.get("/",(req,res)=>{
-    res.send("Hello from usersRouters");
+const {registerUser}=require('../controllers/authContoroller')
+
+router.get("/", (req, res) => {
+  res.send("Hello from usersRouters");
 });
 
-module.exports=router;
+router.post("/register",registerUser);
+
+module.exports = router;
