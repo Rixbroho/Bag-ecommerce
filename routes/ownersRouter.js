@@ -27,7 +27,9 @@ if (process.env.NODE_ENV === "development") {
 }
 
 router.get("/admin",(req,res)=>{
-  res.send("hey it's working")
+  let success= req.flash('success');
+  console.log(success)
+  res.render("createproducts",{success})
 })
 
 module.exports = router;

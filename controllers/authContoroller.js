@@ -1,6 +1,7 @@
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const userModel = require("../models/userModel");
+const productModel=require("../models/productModel")
 const { generateToken } = require("../utils/generateToken");
 
 const registerUser = async (req, res) => {
@@ -37,11 +38,12 @@ const logInUser = async (req, res) => {
       return res.redirect('/');
   }
 
-  bcrypt.compare(password, existingUser.password,(err,result)=>{
+  bcrypt.compare(password, existingUser.password, async(err,result)=>{
     if(result) {
       let token=generateToken(existingUser);
       res.cookie('user',token);
-      res.render("shop");
+      let products = await productModel.find();
+      res.render('shop', { products: products || [] });
     } else{
       req.flash("Wrong password or email");
       return res.redirect('/');
