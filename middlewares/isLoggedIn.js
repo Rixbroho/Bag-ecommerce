@@ -2,12 +2,12 @@ let jwt = require("jsonwebtoken");
 let userModel = require("../models/userModel");
 
 const isLoggedIn = async (req, res, next) => {
-  if (!req.cookies.token) {
+  if (!req.cookies.user) {
     req.flash("please login first");
     return res.redirect("/");
   }
   try {
-    let check = jwt.verify(req.cookies.token, process.env.JWT_KEY);
+    let check = jwt.verify(req.cookies.user, process.env.JWT_KEY);
     let user = await userModel
       .findOne({ email: check.email })
       .select("-password");
@@ -15,7 +15,7 @@ const isLoggedIn = async (req, res, next) => {
     next();
   } catch (err) {
     req.flash("error", "something went wrong");
-    res.redirect("/ ");
+    res.redirect("/");
   }
 };
 

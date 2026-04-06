@@ -34,7 +34,7 @@ const logInUser = async (req, res) => {
   let { email, password } = req.body;
   let existingUser = await userModel.findOne({ email });
   if (!existingUser){
-    req.flash("Wrong password or email");
+    req.flash("error","Wrong password or email");
       return res.redirect('/');
   }
 
@@ -42,10 +42,10 @@ const logInUser = async (req, res) => {
     if(result) {
       let token=generateToken(existingUser);
       res.cookie('user',token);
-      let products = await productModel.find();
-      res.render('shop', { products: products || [] });
+      // let products = await productModel.find();
+      res.redirect('/shop');
     } else{
-      req.flash("Wrong password or email");
+      req.flash("error","Wrong password or email");
       return res.redirect('/');
     }
   });
