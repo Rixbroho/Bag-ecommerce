@@ -1,6 +1,6 @@
 <%- include('./partials/header') %>
-    <div class="w-full h-screen flex items-start px-20 py-20">
-        <div class="w-[25%] flex h-screen flex-col items-start">
+    <div class="w-full h-screen flex items-start px-10 py-20 gap-5">
+        <div class="w-[20%] flex h-screen flex-col items-start">
             <div class="flex items-center gap-2">
                 <h3>sort by</h3>
                 <form action="/shop">
@@ -21,11 +21,11 @@
                 <a class="block w-fit mb-2" href="">Discount</a>
             </div>
         </div>
-        <div class="w-[75%] flex flex-col gap-5 h-screen">
-            <div class="flex items-start gap-5">
+        <div class="w-[80%] flex flex-col gap-2 h-screen">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
                 <% products.forEach((product)=>{ %>
                     <div class="w-60">
-                        <div class="w-full h-52 flex items-center justify-center bg-red-200">
+                        <div class="w-full h-52 flex items-center justify-center bg-[<%= product.bgColor %>]">
                             <img class="h-[12rem]" src="data:image/jpeg;base64,<%= product.image.toString('base64') %>"
                                 alt="product image">
                         </div>
